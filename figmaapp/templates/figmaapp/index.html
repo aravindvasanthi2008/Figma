@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'figmaapp/style.css' %}">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>EventHub</h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#about">About</a>
+            <a href="#register">Register</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Discover Events.<br>Create Memories.</h1>
+    <p>Join exciting events and explore new opportunities.</p>
+    <a href="#events" class="btn">Explore Events</a>
+</section>
+
+<section id="events">
+    <h2>Upcoming Events</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>💻 Tech Conference</h3>
+            <p>15 January 2027</p>
+            <p>Venue: Chennai</p>
+            <a href="#register" onclick="selectEvent('Tech Conference')">Register</a>
+        </div>
+
+        <div class="card">
+            <h3>🎨 Creative Workshop</h3>
+            <p>20 January 2027</p>
+            <p>Venue: Chennai</p>
+            <a href="#register" onclick="selectEvent('Creative Workshop')">Register</a>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Startup Meetup</h3>
+            <p>25 January 2027</p>
+            <p>Venue: Chennai</p>
+            <a href="#register" onclick="selectEvent('Startup Meetup')">Register</a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About EventHub</h2>
+    <p>EventHub helps people discover and register for exciting events.</p>
+</section>
+
+<section id="register">
+    <h2>Event Registration Form</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email Address" required>
+
+        <input type="tel" name="phone"
+               placeholder="10 Digit Phone Number"
+               pattern="[0-9]{10}" required>
+
+        <select name="event" id="event" required>
+            <option value="">Select Event</option>
+            <option value="Tech Conference">Tech Conference</option>
+            <option value="Creative Workshop">Creative Workshop</option>
+            <option value="Startup Meetup">Startup Meetup</option>
+        </select>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2027 EventHub | Designed by Aravind Kumar</p>
+</footer>
+
+<script src="{% static 'figmaapp/script.js' %}"></script>
+
+</body>
+</html>
